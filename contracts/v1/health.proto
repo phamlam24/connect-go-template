@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package contracts.v1;
+
+option go_package = "github.com/phamlam24/connect-go-template/gen/contracts/v1;contractsv1";
+
+message HealthRequest { }
+
+message HealthResponse {
+  string version = 1;
+  string status = 2;
+}
+
+service HealthService {
+  rpc Health(HealthRequest) returns (HealthResponse) {}
+}
